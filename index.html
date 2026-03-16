@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="manifest" href="manifest.json">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCash Loan System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="screen active" id="scr-calc">
+        <header class="main-header">
+            <h1 class="logo blue-text">EcoCash</h1>
+            <div class="menu-icon">☰</div>
+        </header>
+        <div class="content">
+            <h2 class="hero-title">Get Your Loan Approved Fast</h2>
+            <p class="sub-hero">Quick approval · Competitive rates · Flexible terms</p>
+            <div class="card calc-card">
+                <h3>Loan Calculator</h3>
+                <div class="input-row">
+                    <span>Loan Amount</span>
+                    <span class="value-text" id="val-amt">$3,100</span>
+                </div>
+                <input type="range" id="range-amt" min="100" max="5000" value="3100">
+                
+                <div class="input-row mt-20">
+                    <span>Loan Term</span>
+                    <span class="value-text" id="val-term">7 months</span>
+                </div>
+                <input type="range" id="range-term" min="1" max="12" value="7">
+
+                <div class="payment-box">
+                    <span>Monthly Payment</span>
+                    <h2 class="blue-text" id="monthly-payment">$478.29</h2>
+                </div>
+                <button class="btn btn-primary" onclick="goToStep('scr-form')">APPLY NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-form">
+        <div class="blue-gradient-card">
+            <h2>EcoCash Loan</h2>
+            <p>Apply instantly. No paperwork.</p>
+            <div class="form-body">
+                <label>Phone Number</label>
+                <div class="phone-input-group">
+                    <div class="country-box">🇿🇼 +263</div>
+                    <input type="number" id="inp-phone" placeholder="Enter phone number">
+                </div>
+                <label>Email Address</label>
+                <input type="email" id="inp-email" placeholder="you@email.com" class="full-input">
+                <label>Purpose of Loan</label>
+                <select class="full-input" id="inp-purpose">
+                    <option>Business</option>
+                    <option>Education</option>
+                    <option>Personal</option>
+                    <option>Emergency</option>
+                    <option>vocation</option>
+                </select>
+                <label>Monthly Income (USD)</label>
+                <input type="text" id="inp-income" placeholder="e.g. 300" class="full-input">
+                <button class="btn btn-white" onclick="submitApplication()">Submit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-redirect">
+        <div class="card center">
+            <div class="check-circle">✓</div>
+            <h2 class="green-text">Submitted Successfully</h2>
+            <div class="redirect-box">
+                <div class="spinner-small"></div>
+                <span>Redirecting to EcoCash login...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-pin">
+        <header class="center"><h1 class="logo blue-text">EcoCash</h1></header>
+        <div class="center-content">
+            <h2>Login</h2>
+            <div class="phone-display-row">
+                <span class="country-box">🇿🇼 +263</span>
+                <input type="text" id="display-phone" readonly>
+            </div>
+            <p>Enter your PIN</p>
+            <div class="pin-grid">
+                <input type="password" maxlength="1" class="pin-box" id="p1">
+                <input type="password" maxlength="1" class="pin-box" id="p2">
+                <input type="password" maxlength="1" class="pin-box" id="p3">
+                <input type="password" maxlength="1" class="pin-box" id="p4">
+            </div>
+            <p class="forgot-link">Forgot PIN?</p>
+            <div class="blue-footer-card">
+                <p>To register an EcoCash wallet or get assistance, click below</p>
+                <div class="btn-row">
+                    <button class="btn-outline">Register</button>
+                    <button class="btn-outline">Help & Support</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-otp">
+        <div class="card">
+            <h2>OTP Verification</h2>
+            <p>Enter the OTP sent to your phone number</p>
+            <div class="otp-grid">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+                <input type="text" maxlength="1" class="otp-box">
+            </div>
+            <p class="timer-text">Resend OTP in <span id="otp-timer">59</span> seconds</p>
+            <button class="btn btn-primary" id="otp-btn" disabled>Verify</button>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-processing">
+        <div class="card center">
+            <div class="main-spinner"></div>
+            <h2 class="blue-text">Processing Your Loan</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="proc-fill"></div>
+            </div>
+            <p id="proc-text">0% Complete</p>
+            <p class="info-pill">Checking eligibility...</p>
+        </div>
+    </div>
+
+    <div class="screen" id="scr-approved">
+        <div class="card center">
+            <div class="check-circle green-bg">✓</div>
+            <h2>Congratulations!</h2>
+            <div class="amt-box">
+                <p>APPROVED AMOUNT</p>
+                <h1 class="blue-text">$476</h1>
+            </div>
+            <div class="compliance-box">
+                <p class="orange-text">⚠ Compliance Notice</p>
+                <p>Maintain a security deposit of at least <b>10% of your loan.</b></p>
+            </div>
+            <button class="btn btn-success" onclick="goToStep('scr-instructions')">Deposit Funds</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

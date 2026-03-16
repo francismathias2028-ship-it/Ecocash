@@ -1,0 +1,15 @@
+{
+  "short_name": "EcoCash",
+  "name": "EcoCash Loan Portal",
+  "icons": [
+    {
+      "src": "https://upload.wikimedia.org/wikipedia/en/thumb/3/3a/EcoCash_Logo.png/220px-EcoCash_Logo.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": "/index.html",
+  "background_color": "#5D5FEF",
+  "display": "standalone",
+  "theme_color": "#5D5FEF"
+}
